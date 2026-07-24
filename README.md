@@ -6,7 +6,7 @@ Desarrollado como parte del Trabajo Final del **Diplomado en Ciberseguridad — 
 
 ---
 
-## 📋 Qué hace este prototipo
+## Qué hace este prototipo
 
 1. **Captura** intentos de intrusión SSH mediante Cowrie, simulando un servidor Linux vulnerable.
 2. **Extrae y filtra** los eventos relevantes del log crudo (`cowrie.json`).
@@ -16,7 +16,7 @@ Desarrollado como parte del Trabajo Final del **Diplomado en Ciberseguridad — 
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```
 Honeypot Cowrie (VM Ubuntu)
@@ -41,7 +41,7 @@ Informe estructurado en Markdown
 
 ---
 
-## 🧰 Herramientas utilizadas
+## Herramientas utilizadas
 
 | Herramienta | Uso |
 |---|---|
@@ -58,7 +58,7 @@ Informe estructurado en Markdown
 
 ---
 
-## 📁 Contenido del repositorio
+## Contenido del repositorio
 
 ```
 .
@@ -70,7 +70,7 @@ Informe estructurado en Markdown
 
 ---
 
-## 🖥️ Requisitos previos
+## Requisitos previos
 
 - 2 máquinas virtuales en red interna (recomendado: VMware Workstation, aunque también funciona con VirtualBox):
   - **VM Honeypot**: Ubuntu Server (probado en 22.04+)
@@ -82,7 +82,7 @@ Informe estructurado en Markdown
 
 ---
 
-## 🚀 Instalación paso a paso
+## Instalación paso a paso
 
 ### 1. Configurar la red interna
 
@@ -182,7 +182,7 @@ echo 'export OPENAI_API_KEY="sk-tu-clave-aqui"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-> ⚠️ Nunca subas tu API key a este ni a ningún repositorio. Si la compartiste por error en algún lugar, revocala inmediatamente desde el panel de OpenAI y generá una nueva.
+> Nunca subas tu API key a este ni a ningún repositorio. Si la compartiste por error en algún lugar, revocala inmediatamente desde el panel de OpenAI y generá una nueva.
 
 Copiá también `menu_defensor.sh` a esta carpeta y dale permisos de ejecución:
 ```bash
@@ -207,7 +207,7 @@ chmod +x menu_atacante.sh
 
 ---
 
-## ▶️ Cómo ejecutar el prototipo completo
+## Cómo ejecutar el prototipo completo
 
 ### Paso 1 — Iniciar el honeypot (VM Ubuntu)
 ```bash
@@ -256,7 +256,7 @@ Para que cada tanda de pruebas cuente como un lote independiente (sin mezclar in
 
 ---
 
-## 🧪 Correr el script manualmente (sin el menú)
+## Correr el script manualmente (sin el menú)
 
 ```bash
 python3 analizar_honeypot.py --log ~/cowrie.json --output informe_final.md
@@ -270,7 +270,7 @@ python3 analizar_honeypot.py --log ~/cowrie.json --output informe_final.md --ven
 
 ---
 
-## 📊 Escenarios de prueba incluidos
+## Escenarios de prueba incluidos
 
 | Escenario | Descripción | Técnica MITRE ATT&CK asociada |
 |---|---|---|
@@ -284,7 +284,7 @@ python3 analizar_honeypot.py --log ~/cowrie.json --output informe_final.md --ven
 
 ---
 
-## 🔒 Consideraciones de seguridad
+## Consideraciones de seguridad
 
 - Este proyecto está diseñado exclusivamente para un **entorno de laboratorio aislado** (red interna sin salida a Internet real). No lo despliegues en redes de producción sin una revisión de seguridad adicional.
 - El prototipo incluye una **mitigación explícita contra inyección de instrucciones** (*prompt injection*): el prompt separa estrictamente las instrucciones del sistema (rol `system`) de los datos del incidente (rol `user`), y valida la salida del modelo contra un esquema JSON estricto con valores permitidos predefinidos.
@@ -292,6 +292,6 @@ python3 analizar_honeypot.py --log ~/cowrie.json --output informe_final.md --ven
 
 ---
 
-## 📄 Licencia y contexto académico
+## Licencia y contexto académico
 
 Proyecto desarrollado con fines académicos como parte del Diplomado en Ciberseguridad (UMSS). Cowrie es software de terceros con su propia licencia (BSD), disponible en su [repositorio oficial](https://github.com/cowrie/cowrie).
